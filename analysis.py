@@ -1,3 +1,4 @@
+import sqlite3
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -6,7 +7,7 @@ from pathlib import Path
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
-CSV_PATH = PROJECT_DIR / "data" / "spendings.csv"
+DB_PATH = PROJECT_DIR / "spending.db"
 CHARTS_DIR = PROJECT_DIR / "charts"
 
 REQUIRED_COLUMNS = [
@@ -25,13 +26,23 @@ PAYMENT_METHODS = {"Cash", "Card", "Unknown"}
 
 
 def load_data():
-    if not CSV_PATH.exists():
-        raise FileNotFoundError(f"CSV file not found: {CSV_PATH}")
+    if not DB_PATH.exists():
+        raise FileNotFoundError(
+            f"Database not found: {DB_PATH}. Run main.py first to load the CSV."
+        )
 
-    df = pd.read_csv(CSV_PATH)
+    try:
+        with sqlite3.connect(DB_PATH) as connection:
+            df = pd.read_sql_query("""
+                SELECT date, category, item, quantity, amount, shop, payment_method
+                FROM spending
+                ORDER BY date, id
+            """, connection)
+    except sqlite3.Error as error:
+        raise ValueError(f"Could not load the spending table: {error}") from error
 
     if list(df.columns) != REQUIRED_COLUMNS:
-        raise ValueError("CSV columns do not match the required format.")
+        raise ValueError("The spending table columns do not match the required format.")
 
     df = df[REQUIRED_COLUMNS].copy()
 

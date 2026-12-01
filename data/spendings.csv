@@ -81,3 +81,6 @@ date,category,item,quantity,amount,shop,payment_method
 2026-12-01,Food,Bananas,1,1.39,Tesco,Card
 2026-12-01,Food,Cottage cheese,1,2.38,Tesco,Cash
 2026-12-01,Food,Oats 1kg,1,1.25,Tesco,Card
+"2026-10-30","Food","HARIBO Berries 3 kg","1","24.91","Amazon","Card"
+"2026-11-02","Household","Draught Excluder for Doors","1","11.99","Amazon","Card"
+"2026-10-25","Household","LuminaryLair silicone mould set (6-pack)","1","5.99","Amazon","Card"

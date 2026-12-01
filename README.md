@@ -17,7 +17,7 @@ Each row in my CSV is one item line from a receipt. The columns must stay in thi
 
 | Column | Type | Unit / format | How I record it |
 |---|---|---|---|
-| `date` | Date | `YYYY-MM-DD` | The date printed on the receipt |
+| `date` | Date | `YYYY-MM-DD` | The date printed on the receipt or shown on the Amazon order page |
 | `category` | Category | `Food` or `Household` | The type of item I bought |
 | `item` | Text | Receipt item name | The item description from the receipt |
 | `quantity` | Integer | Number of units | The quantity shown for that item line |
@@ -29,11 +29,11 @@ Each row in my CSV is one item line from a receipt. The columns must stay in thi
 
 My app stores the CSV data in an SQLite database. I can use the menu in `main.py` to view, search, filter, add and delete purchases. I use `analysis.py` to analyse the data with pandas and create charts with Matplotlib.
 
-The dataset currently has 82 purchase records from 3 September to 1 December 2026. Together, they contain 94 items.
+The dataset currently has 85 purchase records from 3 September to 1 December 2026. Together, they contain 97 items.
 
 ## How to Run It
 
-I need Python 3, pandas,sqlite and Matplotlib
+I need Python 3, pandas and Matplotlib. SQLite is included with Python.
 
 To install the libraries, I run:
 
@@ -49,7 +49,7 @@ python main.py
 
 When `main.py` starts, it checks `data/spendings.csv` and loads the records into `spending.db`. The CSV is the main data file. If the database or table does not exist, the app creates it. For date input, I can use `YYYY-MM-DD` or `YYYYMMDD`.
 
-To print the analysis and create the charts, I run:
+After running `main.py` and exiting the menu, I run this command to analyse the records stored in SQLite and create the charts:
 
 ```bash
 python analysis.py
@@ -59,17 +59,17 @@ python analysis.py
 
 - `main.py` checks the dates, categories, shops, payment methods, quantities and amounts before loading purchases into SQLite.
 - The menu lets me view, search, filter, add and delete purchases.
-- `analysis.py` reads and checks the CSV with pandas, prints statistics and saves charts in the `charts` folder.
+- `analysis.py` loads the SQLite table into a pandas DataFrame with an SQL query, prints statistics and saves charts in the `charts` folder.
 - My charts show spending by shop, category, date and payment method.
 
 ## What I Found
 
-My 82 records show total spending of **€429.56**. I recorded 94 items, and the average amount per record was **€5.24**.
+My 85 records show total spending of **€472.45**. I recorded 97 items, and the average amount per record was **€5.56**.
 
-- I spent the most at IKEA: **€232.00**. Lidl was next at **€118.04**.
-- I spent **€259.27** on Household items and **€170.29** on Food.
+- I spent the most at IKEA: **€232.00**. Lidl was next at **€118.04**, followed by Amazon at **€42.89** across three orders.
+- I spent **€277.25** on Household items and **€195.20** on Food.
 - My biggest spending day was **14 November**, when I spent **€246.04**. This was mainly because I bought furniture at IKEA, so it is a one-off high day rather than my usual spending.
-- I paid **€385.55** by card and **€44.01** in cash.
+- I paid **€428.44** by card and **€44.01** in cash.
 
 These results only cover the purchases in my dataset. The IKEA furniture purchase has a big effect on the totals, and I do not have a purchase record for every day.
 
@@ -87,7 +87,26 @@ These results only cover the purchases in my dataset. The IKEA furniture purchas
 
 I collected printed receipts. If I could not get a printed receipt or had lost one, I looked for the digital receipt instead. I found that Lidl Plus saves digital receipts when I scan the app at checkout. I used the receipts to enter the purchase date, item, quantity, amount, shop and payment method in my CSV.
 
-I added receipt images to `data/receipts/` to help check the entries.
+I added receipt images to `data/receipts/` to help check the entries. The Amazon order pages show the product names, purchase dates and totals. The Lidl Plus screenshot shows where I find my digital receipts.
+
+Using the receipts helped me check item names, quantities and prices. My data only has purchases on 35 different dates, so it does not show spending for every day. I cannot tell from the dataset whether a day without a row means I made no purchase or missed a receipt, so I only compare the days that have records.
+
+This photo shows some of the paper receipts I used:
+
+![Some of my paper receipts](data/receipts/all.jpg)
+
+These are examples of my Amazon orders:
+
+![Amazon order screenshot showing the item and total](data/receipts/IMG_1322.PNG)
+
+![Amazon order screenshot showing another item and total](data/receipts/IMG_1323.PNG)
+
+![Amazon order screenshot showing another item and total](data/receipts/IMG_1324.PNG)
+
+This is where I find Digital Receipts in Lidl Plus:
+
+![Lidl Plus screen where I open Digital Receipts](data/receipts/lidl.jpg)
+
 
 ## Files in My Project
 
@@ -95,7 +114,7 @@ I added receipt images to `data/receipts/` to help check the entries.
 |---|---|
 | `main.py` | My interactive menu, data checks and SQLite code |
 | `analysis.py` | My pandas analysis and Matplotlib charts |
-| `data/spendings.csv` | My 82 receipt item records |
+| `data/spendings.csv` | My 85 receipt item records |
 | `data/receipts/` | Receipt images I used to check the records |
 | `spending.db` | The SQLite database created by my app |
 | `charts/` | Charts created by `analysis.py` |
