@@ -1,5 +1,6 @@
-
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from pathlib import Path
 
@@ -9,64 +10,60 @@ CSV_PATH = PROJECT_DIR / "data" / "spendings.csv"
 CHARTS_DIR = PROJECT_DIR / "charts"
 
 REQUIRED_COLUMNS = [
-    "date", "category", "item", "amount",
-    "shop", "need_want", "payment_method"
+    "date",
+    "category",
+    "item",
+    "quantity",
+    "amount",
+    "shop",
+    "payment_method",
 ]
+
+CATEGORIES = {"Food", "Household"}
+SHOPS = {"Lidl", "Tesco", "SuperValu", "Dunnes", "IKEA", "Amazon"}
+PAYMENT_METHODS = {"Cash", "Card", "Unknown"}
 
 
 def load_data():
     if not CSV_PATH.exists():
-        raise FileNotFoundError("spendings.csv not found")
+        raise FileNotFoundError(f"CSV file not found: {CSV_PATH}")
 
     df = pd.read_csv(CSV_PATH)
 
-    for column in REQUIRED_COLUMNS:
-        if column not in df.columns:
-            raise ValueError(f"Missing column: {column}")
+    if list(df.columns) != REQUIRED_COLUMNS:
+        raise ValueError("CSV columns do not match the required format.")
 
     df = df[REQUIRED_COLUMNS].copy()
 
-    text_columns = ["category", "item", "shop", "need_want", "payment_method"]
-
+    text_columns = ["category", "item", "shop", "payment_method"]
     for column in text_columns:
-        df[column] = df[column].astype("string").str.strip()
+        df[column] = (
+            df[column]
+            .astype("string")
+            .str.strip()
+        )
 
-    df["date"] = pd.to_datetime(df["date"], errors="coerce")
+    df["date"] = pd.to_datetime(df["date"], format="%Y-%m-%d", errors="coerce")
+    df["quantity"] = pd.to_numeric(df["quantity"], errors="coerce")
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
 
     invalid_rows = (
-        df.isna().any(axis=1)
+        df[REQUIRED_COLUMNS].isna().any(axis=1)
+        | (df["quantity"] <= 0)
+        | (df["quantity"] % 1 != 0)
         | (df["amount"] <= 0)
-        | (~df["need_want"].isin(["Need", "Want"]))
-        | (~df["payment_method"].isin(["Cash", "Revolut", "PTSB"]))
         | (df["category"] == "")
         | (df["item"] == "")
         | (df["shop"] == "")
+        | (~df["category"].isin(CATEGORIES))
+        | (~df["shop"].isin(SHOPS))
+        | (~df["payment_method"].isin(PAYMENT_METHODS))
     )
 
     if invalid_rows.any():
-        print(f"Excluded {invalid_rows.sum()} invalid rows.")
+        raise ValueError(f"CSV contains {invalid_rows.sum()} invalid row(s).")
 
-    df = df[~invalid_rows].copy()
-
-    if df.empty:
-        raise ValueError("No valid purchase records found.")
-
-    shop_names = {
-        "ikea": "IKEA",
-        "amazon": "Amazon",
-        "woodies": "Woodies",
-        "zara": "Zara",
-        "lidl": "Lidl",
-        "aldi": "Aldi",
-        "tesco": "Tesco",
-        "supervalu": "SuperValu",
-        "gino's": "Gino's",
-        "dunnes": "Dunnes"
-    }
-
-    df["shop"] = df["shop"].str.lower().map(shop_names).fillna(df["shop"])
-
+    df["quantity"] = df["quantity"].astype(int)
     return df
 
 
@@ -74,67 +71,91 @@ def print_analysis(df):
     print("\n====== SPENDING TRACKER ANALYSIS ======")
 
     print("\n--- GENERAL STATISTICS ---")
-    print(f"Number of purchases: {len(df)}")
+    print(f"Purchase records: {len(df)}")
+    print(f"Items recorded: {df['quantity'].sum()}")
     print(f"Total spending: €{df['amount'].sum():.2f}")
-    print(f"Average purchase: €{df['amount'].mean():.2f}")
+    print(f"Average amount per record: €{df['amount'].mean():.2f}")
     print(f"Most expensive purchase: €{df['amount'].max():.2f}")
     print(f"Cheapest purchase: €{df['amount'].min():.2f}")
     print(f"First date: {df['date'].min().date()}")
     print(f"Last date: {df['date'].max().date()}")
 
     print("\n--- SPENDING BY SHOP ---")
-    print(df.groupby("shop")["amount"].sum().sort_values(ascending=False))
+    shop_spending = df.groupby("shop")["amount"].agg(["sum", "count"])
+    shop_spending = shop_spending.sort_values("sum", ascending=False)
+    for shop, row in shop_spending.iterrows():
+        print(f"{shop}: €{row['sum']:.2f} ({int(row['count'])} records)")
 
     print("\n--- SPENDING BY CATEGORY ---")
-    print(df.groupby("category")["amount"].sum().sort_values(ascending=False))
-
-    print("\n--- NEEDS VS WANTS ---")
-    print(df.groupby("need_want")["amount"].sum())
+    category_spending = df.groupby("category")["amount"].sum().sort_values(ascending=False)
+    for category, total in category_spending.items():
+        print(f"{category}: €{total:.2f}")
 
     print("\n--- SPENDING BY PAYMENT METHOD ---")
-    print(df.groupby("payment_method")["amount"].sum())
+    payment_spending = df.groupby("payment_method")["amount"].agg(["sum", "count"])
+    payment_spending = payment_spending.sort_values("sum", ascending=False)
+    for method, row in payment_spending.iterrows():
+        print(f"{method}: €{row['sum']:.2f} ({int(row['count'])} records)")
 
     print("\n--- DAILY SPENDING ---")
-    print(df.groupby(df["date"].dt.date)["amount"].sum())
+    daily_spending = df.groupby(df["date"].dt.date)["amount"].sum().sort_index()
+    for purchase_date, total in daily_spending.items():
+        print(f"{purchase_date}: €{total:.2f}")
 
     print("\n--- TOP 10 MOST EXPENSIVE PURCHASES ---")
-    print(df.nlargest(10, "amount")[["date", "item", "shop", "amount"]].to_string(index=False))
+    top_purchases = df.nlargest(10, "amount")
+    print(
+        top_purchases[["date", "item", "quantity", "shop", "amount"]]
+        .to_string(index=False, formatters={"amount": lambda value: f"€{value:.2f}"})
+    )
 
 
 def save_charts(df):
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    charts = [
-        ("shop", "Total Spending by Shop", "bar", "spending_by_shop.png"),
-        ("category", "Total Spending by Category", "bar", "spending_by_category.png"),
-        ("need_want", "Needs vs Wants", "pie", "needs_vs_wants.png"),
-        ("date", "Daily Spending", "line", "daily_spending.png"),
-        ("payment_method", "Spending by Payment Method", "bar", "payment_methods.png")
-    ]
+    shop_spending = df.groupby("shop")["amount"].sum().sort_values(ascending=False)
+    plt.figure(figsize=(10, 6))
+    shop_spending.plot(kind="bar")
+    plt.title("Total Spending by Shop")
+    plt.xlabel("Shop")
+    plt.ylabel("Amount (€)")
+    plt.xticks(rotation=35, ha="right")
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "spending_by_shop.png", dpi=150)
+    plt.close()
 
-    for column, title, chart_type, filename in charts:
-        if column == "date":
-            data = df.groupby(df["date"].dt.date)["amount"].sum()
-        else:
-            data = df.groupby(column)["amount"].sum()
+    category_spending = df.groupby("category")["amount"].sum().sort_values(ascending=False)
+    plt.figure(figsize=(10, 6))
+    category_spending.plot(kind="bar")
+    plt.title("Total Spending by Category")
+    plt.xlabel("Category")
+    plt.ylabel("Amount (€)")
+    plt.xticks(rotation=35, ha="right")
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "spending_by_category.png", dpi=150)
+    plt.close()
 
-        data = data.sort_values(ascending=False) if chart_type != "line" else data.sort_index()
+    daily_spending = df.groupby(df["date"].dt.date)["amount"].sum().sort_index()
+    plt.figure(figsize=(11, 6))
+    daily_spending.plot(kind="line", marker="o")
+    plt.title("Daily Spending")
+    plt.xlabel("Date")
+    plt.ylabel("Amount (€)")
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "daily_spending.png", dpi=150)
+    plt.close()
 
-        plt.figure(figsize=(10, 6))
-
-        if chart_type == "pie":
-            data.plot(kind="pie", autopct="%1.1f%%", startangle=90)
-            plt.ylabel("")
-        else:
-            data.plot(kind=chart_type, marker="o" if chart_type == "line" else None)
-            plt.xlabel(column)
-            plt.ylabel("Amount (€)")
-
-        plt.title(title)
-        plt.xticks(rotation=35, ha="right")
-        plt.tight_layout()
-        plt.savefig(CHARTS_DIR / filename, dpi=150)
-        plt.close()
+    payment_spending = df.groupby("payment_method")["amount"].sum().sort_values(ascending=False)
+    plt.figure(figsize=(8, 5))
+    payment_spending.plot(kind="bar")
+    plt.title("Spending by Payment Method")
+    plt.xlabel("Payment Method")
+    plt.ylabel("Amount (€)")
+    plt.xticks(rotation=0)
+    plt.tight_layout()
+    plt.savefig(CHARTS_DIR / "payment_methods.png", dpi=150)
+    plt.close()
 
     print(f"\nCharts saved in: {CHARTS_DIR}")
 
