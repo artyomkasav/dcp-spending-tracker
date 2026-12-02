@@ -72,7 +72,7 @@ def load_data():
     )
 
     if invalid_rows.any():
-        raise ValueError(f"CSV contains {invalid_rows.sum()} invalid row(s).")
+        raise ValueError(f"Database contains {invalid_rows.sum()} invalid row(s).")
 
     df["quantity"] = df["quantity"].astype(int)
     return df
@@ -147,7 +147,7 @@ def save_charts(df):
     plt.close()
 
     daily_spending = df.groupby(df["date"].dt.date)["amount"].sum().sort_index()
-    plt.figure(figsize=(11, 6))
+    plt.figure(figsize=(11,6))
     daily_spending.plot(kind="line", marker="o")
     plt.title("Daily Spending")
     plt.xlabel("Date")

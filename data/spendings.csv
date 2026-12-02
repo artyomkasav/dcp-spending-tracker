@@ -1,86 +1,86 @@
-date,category,item,quantity,amount,shop,payment_method
-2026-09-03,Household,Toilet paper 9-pack,1,4.5,Dunnes,Card
-2026-09-05,Food,Chicken breast,1,5.49,Lidl,Card
-2026-09-06,Food,Eggs 12-pack,1,3.29,Lidl,Card
-2026-09-07,Food,Oats 1kg,1,1.25,Tesco,Card
-2026-09-08,Food,Bananas,1,1.39,SuperValu,Card
-2026-09-12,Food,Chicken breast fillets,1,5.09,Lidl,Card
-2026-09-12,Food,Four berry medley,1,5.0,Lidl,Card
-2026-09-12,Food,Low fat soft cheese,1,0.79,Lidl,Card
-2026-09-12,Food,Ramiro peppers,1,1.25,Lidl,Card
-2026-09-23,Household,Laundry detergent,1,5.25,Tesco,Cash
-2026-09-26,Food,Cottage cheese,1,2.19,SuperValu,Card
-2026-09-28,Food,Carrots 1kg,1,1.29,Lidl,Card
-2026-09-29,Food,0% Greek yogurt,1,1.85,Tesco,Cash
-2026-09-30,Food,Potatoes 2.5kg,1,3.49,Dunnes,Cash
-2026-10-09,Household,Washing-up liquid,1,1.29,Lidl,Cash
-2026-10-11,Food,Cucumbers,1,1.19,SuperValu,Card
-2026-10-13,Food,Lean beef mince,1,5.5,Dunnes,Card
-2026-10-20,Food,Baby potatoes 1kg,1,1.49,Lidl,Card
-2026-10-20,Food,Carrots 1kg,1,1.45,Lidl,Card
-2026-10-20,Food,Italian passata,2,0.94,Lidl,Card
-2026-10-20,Food,Sweetcorn,1,0.39,Lidl,Card
-2026-10-20,Food,Whole milk 2L,1,2.25,Lidl,Card
-2026-10-20,Food,Apples 1kg,1,2.29,Tesco,Card
-2026-10-21,Food,Pasta 1kg,1,1.75,Dunnes,Card
-2026-10-28,Food,Chicken breast fillets,1,6.79,Lidl,Cash
-2026-10-29,Food,Frozen berries,1,3.99,Lidl,Cash
-2026-10-30,Food,Tomato passata,1,1.18,Lidl,Card
-2026-10-31,Household,Kitchen roll 2-pack,1,2.5,Tesco,Card
-2026-11-02,Food,Cottage cheese,1,2.38,Tesco,Cash
-2026-11-06,Food,Tomato passata,1,1.18,SuperValu,Card
-2026-11-09,Food,Bananas,1,1.49,SuperValu,Cash
-2026-11-10,Food,Potatoes 2kg,1,2.99,Dunnes,Card
-2026-11-11,Food,Carrots 1kg,1,1.45,Lidl,Card
-2026-11-12,Food,Slumbjack espresso wholebean coffee,1,6.99,Lidl,Card
-2026-11-12,Food,Sour Patch Kids Monster Heads,3,2.37,Lidl,Card
-2026-11-13,Household,Toilet paper,1,3.49,Lidl,Card
-2026-11-14,Household,Express delivery,1,55.0,IKEA,Card
-2026-11-14,Household,FNISS waste bin 10L,1,2.0,IKEA,Card
-2026-11-14,Household,GLADELIG mug 37cl,1,4.0,IKEA,Card
-2026-11-14,Household,KOMPL clothes rail 100x35 dark grey,1,22.0,IKEA,Card
-2026-11-14,Household,KOMPL shelf 100x35 dark grey,3,45.0,IKEA,Card
-2026-11-14,Household,PAX wardrobe frame 100x35x236 dark grey,1,90.0,IKEA,Card
-2026-11-14,Household,PÄRKLA storage case 55x49x19,1,2.0,IKEA,Card
-2026-11-14,Household,RÖDRÄKA wine glass 50cl,2,4.0,IKEA,Card
-2026-11-14,Household,SPRUTTIG hanger black 10-pack,2,5.0,IKEA,Card
-2026-11-14,Household,VARIERA cover cap white 100-pack,3,3.0,IKEA,Card
-2026-11-14,Food,Eggs 12-pack,1,3.29,Lidl,Card
-2026-11-14,Food,Chamallows,1,1.5,SuperValu,Cash
-2026-11-14,Food,Lean Beef mince,1,5.0,SuperValu,Cash
-2026-11-14,Food,Oreo cookies,1,1.75,SuperValu,Card
-2026-11-14,Food,Walkers peanut,1,2.5,SuperValu,Card
-2026-11-20,Household,Bin bags,1,2.25,Dunnes,Cash
-2026-11-23,Food,HP Pudding Caramel,2,1.98,Lidl,Card
-2026-11-23,Food,Chicken frankfurters,1,2.3,SuperValu,Card
-2026-11-23,Food,SuperValu Skyr yogurt,1,2.0,SuperValu,Card
-2026-11-23,Food,SuperValu passata,2,1.18,SuperValu,Card
-2026-11-24,Food,Chicken breast 750g,1,6.79,Lidl,Card
-2026-11-26,Food,18 mixed weight eggs,1,4.25,Lidl,Card
-2026-11-26,Food,Aubergine,1,0.49,Lidl,Card
-2026-11-26,Food,Brussels sprouts,1,1.69,Lidl,Card
-2026-11-26,Food,Carrots 2kg,1,2.2,Lidl,Card
-2026-11-26,Food,Cottage cheese natural,2,2.38,Lidl,Card
-2026-11-26,Food,Country loaf,1,2.99,Lidl,Card
-2026-11-26,Food,French cheese Fleur des Alpes,1,3.99,Lidl,Card
-2026-11-26,Food,Grated red cheddar mozzarella ,1,3.19,Lidl,Card
-2026-11-26,Food,Greek style yogurt 10%,1,1.79,Lidl,Card
-2026-11-26,Food,Maris Piper potatoes,1,6.49,Lidl,Card
-2026-11-26,Food,Mini seedless peppers,1,2.49,Lidl,Card
-2026-11-26,Food,Plums,1,0.99,Lidl,Card
-2026-11-26,Food,Skin-on fries,1,2.99,Lidl,Card
-2026-11-26,Food,Whole milk 2L,1,2.25,Lidl,Card
-2026-11-30,Food,0% Greek yogurt,1,1.85,Tesco,Cash
-2026-12-01,Household,Laundry detergent,1,5.49,Dunnes,Card
-2026-12-01,Food,Potatoes 2kg,1,2.99,Dunnes,Card
-2026-12-01,Food,Carrots 1kg,1,1.45,Lidl,Card
-2026-12-01,Food,Chicken breast,1,6.79,Lidl,Card
-2026-12-01,Food,Eggs 12-pack,1,3.29,Lidl,Card
-2026-12-01,Household,Kitchen roll,1,2.5,SuperValu,Cash
-2026-12-01,Food,Skyr yogurt,1,2.0,SuperValu,Cash
-2026-12-01,Food,Bananas,1,1.39,Tesco,Card
-2026-12-01,Food,Cottage cheese,1,2.38,Tesco,Cash
-2026-12-01,Food,Oats 1kg,1,1.25,Tesco,Card
-"2026-10-30","Food","HARIBO Berries 3 kg","1","24.91","Amazon","Card"
-"2026-11-02","Household","Draught Excluder for Doors","1","11.99","Amazon","Card"
+"date","category","item","quantity","amount","shop","payment_method"
+"2026-09-03","Household","Toilet paper 9-pack","1","4.5","Dunnes","Card"
+"2026-09-05","Food","Chicken breast","1","5.49","Lidl","Card"
+"2026-09-06","Food","Eggs 12-pack","1","3.29","Lidl","Card"
+"2026-09-07","Food","Oats 1kg","1","1.25","Tesco","Card"
+"2026-09-08","Food","Bananas","1","1.39","SuperValu","Card"
+"2026-09-12","Food","Chicken breast fillets","1","5.09","Lidl","Card"
+"2026-09-12","Food","Four berry medley","1","5.0","Lidl","Card"
+"2026-09-12","Food","Low fat soft cheese","1","0.79","Lidl","Card"
+"2026-09-12","Food","Ramiro peppers","1","1.25","Lidl","Card"
+"2026-09-23","Household","Laundry detergent","1","5.25","Tesco","Cash"
+"2026-09-26","Food","Cottage cheese","1","2.19","SuperValu","Card"
+"2026-09-28","Food","Carrots 1kg","1","1.29","Lidl","Card"
+"2026-09-29","Food","0% Greek yogurt","1","1.85","Tesco","Cash"
+"2026-09-30","Food","Potatoes 2.5kg","1","3.49","Dunnes","Cash"
+"2026-10-09","Household","Washing-up liquid","1","1.29","Lidl","Cash"
+"2026-10-11","Food","Cucumbers","1","1.19","SuperValu","Card"
+"2026-10-13","Food","Lean beef mince","1","5.5","Dunnes","Card"
+"2026-10-20","Food","Baby potatoes 1kg","1","1.49","Lidl","Card"
+"2026-10-20","Food","Carrots 1kg","1","1.45","Lidl","Card"
+"2026-10-20","Food","Italian passata","2","0.94","Lidl","Card"
+"2026-10-20","Food","Sweetcorn","1","0.39","Lidl","Card"
+"2026-10-20","Food","Whole milk 2L","1","2.25","Lidl","Card"
+"2026-10-20","Food","Apples 1kg","1","2.29","Tesco","Card"
+"2026-10-21","Food","Pasta 1kg","1","1.75","Dunnes","Card"
 "2026-10-25","Household","LuminaryLair silicone mould set (6-pack)","1","5.99","Amazon","Card"
+"2026-10-28","Food","Chicken breast fillets","1","6.79","Lidl","Cash"
+"2026-10-29","Food","Frozen berries","1","3.99","Lidl","Cash"
+"2026-10-30","Food","Tomato passata","1","1.18","Lidl","Card"
+"2026-10-30","Food","HARIBO Berries 3 kg","1","24.91","Amazon","Card"
+"2026-10-31","Household","Kitchen roll 2-pack","1","2.5","Tesco","Card"
+"2026-11-02","Food","Cottage cheese","1","2.38","Tesco","Cash"
+"2026-11-02","Household","Draught Excluder for Doors","1","11.99","Amazon","Card"
+"2026-11-06","Food","Tomato passata","1","1.18","SuperValu","Card"
+"2026-11-09","Food","Bananas","1","1.49","SuperValu","Cash"
+"2026-11-10","Food","Potatoes 2kg","1","2.99","Dunnes","Card"
+"2026-11-11","Food","Carrots 1kg","1","1.45","Lidl","Card"
+"2026-11-12","Food","Sour Patch Kids Monster Heads","3","2.37","Lidl","Card"
+"2026-11-12","Food","Slumbjack espresso wholebean coffee","1","6.99","Lidl","Card"
+"2026-11-13","Household","Toilet paper","1","3.49","Lidl","Card"
+"2026-11-14","Food","Eggs 12-pack","1","3.29","Lidl","Card"
+"2026-11-14","Food","Walkers peanut","1","2.5","SuperValu","Card"
+"2026-11-14","Food","Oreo cookies","1","1.75","SuperValu","Card"
+"2026-11-14","Food","Lean Beef mince","1","5.0","SuperValu","Cash"
+"2026-11-14","Food","Chamallows","1","1.5","SuperValu","Cash"
+"2026-11-14","Household","VARIERA cover cap white 100-pack","3","3.0","IKEA","Card"
+"2026-11-14","Household","PÄRKLA storage case 55x49x19","1","2.0","IKEA","Card"
+"2026-11-14","Household","RÖDRÄKA wine glass 50cl","2","4.0","IKEA","Card"
+"2026-11-14","Household","PAX wardrobe frame 100x35x236 dark grey","1","90.0","IKEA","Card"
+"2026-11-14","Household","KOMPL shelf 100x35 dark grey","3","45.0","IKEA","Card"
+"2026-11-14","Household","KOMPL clothes rail 100x35 dark grey","1","22.0","IKEA","Card"
+"2026-11-14","Household","GLADELIG mug 37cl","1","4.0","IKEA","Card"
+"2026-11-14","Household","Express delivery","1","55.0","IKEA","Card"
+"2026-11-14","Household","SPRUTTIG hanger black 10-pack","2","5.0","IKEA","Card"
+"2026-11-14","Household","FNISS waste bin 10L","1","2.0","IKEA","Card"
+"2026-11-20","Household","Bin bags","1","2.25","Dunnes","Cash"
+"2026-11-23","Food","SuperValu Skyr yogurt","1","2.0","SuperValu","Card"
+"2026-11-23","Food","HP Pudding Caramel","2","1.98","Lidl","Card"
+"2026-11-23","Food","SuperValu passata","2","1.18","SuperValu","Card"
+"2026-11-23","Food","Chicken frankfurters","1","2.3","SuperValu","Card"
+"2026-11-24","Food","Chicken breast 750g","1","6.79","Lidl","Card"
+"2026-11-26","Food","Skin-on fries","1","2.99","Lidl","Card"
+"2026-11-26","Food","Plums","1","0.99","Lidl","Card"
+"2026-11-26","Food","Mini seedless peppers","1","2.49","Lidl","Card"
+"2026-11-26","Food","Maris Piper potatoes","1","6.49","Lidl","Card"
+"2026-11-26","Food","Whole milk 2L","1","2.25","Lidl","Card"
+"2026-11-26","Food","French cheese Fleur des Alpes","1","3.99","Lidl","Card"
+"2026-11-26","Food","18 mixed weight eggs","1","4.25","Lidl","Card"
+"2026-11-26","Food","Grated red cheddar mozzarella ","1","3.19","Lidl","Card"
+"2026-11-26","Food","Aubergine","1","0.49","Lidl","Card"
+"2026-11-26","Food","Greek style yogurt 10%","1","1.79","Lidl","Card"
+"2026-11-26","Food","Carrots 2kg","1","2.2","Lidl","Card"
+"2026-11-26","Food","Cottage cheese natural","2","2.38","Lidl","Card"
+"2026-11-26","Food","Country loaf","1","2.99","Lidl","Card"
+"2026-11-26","Food","Brussels sprouts","1","1.69","Lidl","Card"
+"2026-11-30","Food","0% Greek yogurt","1","1.85","Tesco","Cash"
+"2026-12-01","Household","Laundry detergent","1","5.49","Dunnes","Card"
+"2026-12-01","Food","Potatoes 2kg","1","2.99","Dunnes","Card"
+"2026-12-01","Food","Chicken breast","1","6.79","Lidl","Card"
+"2026-12-01","Food","Eggs 12-pack","1","3.29","Lidl","Card"
+"2026-12-01","Household","Kitchen roll","1","2.5","SuperValu","Cash"
+"2026-12-01","Food","Skyr yogurt","1","2.0","SuperValu","Cash"
+"2026-12-01","Food","Bananas","1","1.39","Tesco","Card"
+"2026-12-01","Food","Cottage cheese","1","2.38","Tesco","Cash"
+"2026-12-01","Food","Oats 1kg","1","1.25","Tesco","Card"
+"2026-12-01","Food","Carrots 1kg","1","1.45","Lidl","Card"
